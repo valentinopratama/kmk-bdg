@@ -7,619 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --red: #C1272D;
-    --red-dark: #8B1A1E;
-    --red-light: #F5E6E7;
-    --gold: #C89B3C;
-    --gold-light: #F7EDD5;
-    --white: #FDFCF8;
-    --cream: #F4F0E8;
-    --text: #1A1209;
-    --text-muted: #6B5E4A;
-    --border: rgba(26,18,9,0.12);
-    --nav-h: 72px;
-    --r: 12px;
-    --footer-bg: #1A1209;
-    --footer-text: rgba(255,255,255,0.6); 
-  }
-  [data-theme="dark"] {
-    --red: #E8474D;
-    --red-dark: #C1272D;
-    --red-light: #2A1214;
-    --gold: #D4A845;
-    --gold-light: #2A2010;
-    --white: #131008;
-    --cream: #1C1810;
-    --text: #F0EBE0;
-    --text-muted: #9C8E78;
-    --border: rgba(240,235,224,0.12);
-    --footer-bg: rgb(72, 72, 72);
-    --footer-text: #ffffff;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; font-size: 16px; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--white);
-    color: var(--text);
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* NAVBAR */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    height: var(--nav-h);
-    background: rgba(253,252,248,0.92);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center;
-    padding: 0 2rem;
-    z-index: 100;
-    transition: background 0.3s;
-  }
-  [data-theme="dark"] nav { background: rgba(19,16,8,0.92); }
-  .nav-inner { max-width: 1200px; width: 100%; margin: 0 auto; display: flex; align-items: center; gap: 2rem; }
-  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-logo-icon{
-    height: 50px;
-    width: auto;
-    object-fit: contain;
-    display: block;
-  }
-  .nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.2; }
-  .nav-logo-text span { font-size: 11px; font-family: 'DM Sans', sans-serif; font-weight: 400; color: var(--text-muted); display: block; }
-  .nav-links { display: flex; gap: 0.25rem; margin-left: auto; }
-  .nav-links a {
-    text-decoration: none; color: var(--text-muted);
-    font-size: 14px; font-weight: 500;
-    padding: 6px 14px; border-radius: 8px;
-    transition: all 0.2s;
-  }
-  .nav-links a:hover { color: var(--text); background: var(--cream); }
-  .nav-links a.active { color: var(--red); background: var(--red-light); }
-  .nav-actions { display: flex; align-items: center; gap: 8px; }
-  .btn-dark {
-    width: 36px; height: 36px; border-radius: 8px;
-    border: 1px solid var(--border);
-    background: transparent; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px; color: var(--text-muted);
-    transition: all 0.2s;
-  }
-  .btn-dark:hover { background: var(--cream); color: var(--text); }
-  .hamburger { display: none; }
-
-  /* MOBILE NAV */
-  .mobile-menu {
-    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
-    background: var(--white); z-index: 99; padding: 2rem;
-    flex-direction: column; gap: 0.5rem;
-  }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a {
-    text-decoration: none; color: var(--text);
-    font-size: 20px; font-weight: 500; padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  /* SECTIONS */
-  section { min-height: 100vh; padding: calc(var(--nav-h) + 4rem) 2rem 4rem; }
-  .container { max-width: 1200px; margin: 0 auto; }
-  .section-tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--red); background: var(--red-light);
-    padding: 6px 14px; border-radius: 100px; margin-bottom: 1.5rem;
-  }
-  h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
-
-  /* HOME / HERO */
-  #home {
-    min-height: 100vh;
-    display: flex; align-items: center;
-    position: relative; overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 80% 60% at 60% 50%, var(--red-light) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .hero-eyebrow {
-    font-size: 12px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 1rem;
-  }
-  .hero-title {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 900; line-height: 1.1;
-    margin-bottom: 1.5rem;
-  }
-  .hero-title .accent { color: var(--red); font-style: italic; }
-  .hero-sub { font-size: 1.1rem; color: var(--text-muted); max-width: 480px; margin-bottom: 2.5rem; line-height: 1.8; }
-  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary {
-    background: var(--red); color: #fff;
-    border: none; border-radius: var(--r);
-    padding: 14px 28px; font-size: 15px; font-weight: 600;
-    cursor: pointer; text-decoration: none;
-    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
-  .btn-outline {
-    background: transparent; color: var(--text);
-    border: 1.5px solid var(--border); border-radius: var(--r);
-    padding: 14px 28px; font-size: 15px; font-weight: 500;
-    cursor: pointer; text-decoration: none;
-    transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
-  }
-  .btn-outline:hover { border-color: var(--text); background: var(--cream); }
-  .hero-visual {
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-  }
-  .cross-emblem{
-    width: 320px;
-    height: 320px;
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;}
-  .hero-glow{
-    position: absolute;
-    inset: 0;
-
-    border-radius: 50%;
-
-    background:
-      radial-gradient(circle,
-        rgba(193,39,45,0.45) 0%,
-        rgba(193,39,45,0.25) 35%,
-        rgba(193,39,45,0.12) 55%,
-        transparent 75%);
-    
-    filter: blur(10px);}
-  .hero-yesus{
-    position: relative;
-    z-index: 2;
-
-    width: 400px;
-    height: auto;
-
-    object-fit: contain;
-
-    filter: drop-shadow(0 10px 25px rgba(0,0,0,0.2));}
-  .cross-svg { width: 100%; height: 100%; }
-  .hero-stats { display: flex; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; }
-  .stat { }
-  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--red); }
-  .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 400; }
-
-  /* SCROLL INDICATOR */
-  .scroll-ind {
-    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
-    display: flex; flex-direction: column; align-items: center; gap: 8px;
-    color: var(--text-muted); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-    animation: bounce 2s infinite;
-  }
-  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
-  .scroll-line { width: 1px; height: 40px; background: var(--border); }
-
-  /* HISTORY */
-  #history { background: var(--cream); }
-  .history-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
-  h2.section-title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; margin-bottom: 1.5rem; }
-  .timeline { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; }
-  .tl-item { display: flex; gap: 1.5rem; padding-bottom: 2.5rem; position: relative; }
-  .tl-item:not(:last-child)::after {
-    content: ''; position: absolute; left: 19px; top: 40px;
-    width: 2px; bottom: 0; background: var(--border);
-  }
-  .tl-dot {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: var(--white); border: 2px solid var(--red);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif; font-weight: 700;
-    font-size: 11px; color: var(--red); flex-shrink: 0;
-  }
-  .tl-content h4 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 4px; }
-  .tl-content p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
-
-  /* SANTO PELINDUNG */
-  .santo-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2.5rem;
-    position: relative; overflow: hidden;
-  }
-  .santo-card::before {
-    position: absolute; right: 2rem; top: 2rem;
-    font-size: 80px; color: var(--red-light);
-    font-family: serif;
-  }
-  .santo-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-style: italic; font-weight: 700; color: var(--red); margin-bottom: 8px; }
-  .santo-date { font-size: 13px; color: var(--gold); font-weight: 600; margin-bottom: 1.5rem; }
-  .santo-desc { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
-  .santo-img{
-  width: 100%;
-  height: 260px;
-
-  object-fit: contain;
-
-  border-radius: 16px;
-  margin-bottom: 1.5rem;
-
-  display: block;
-
-  background: var(--cream);
-}
-
-  /* VISI MISI */
-  #visi-misi { }
-  .vm-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 4rem; }
-  .visi-box {
-    background: var(--red);
-    color: #fff; border-radius: 20px;
-    padding: 2.5rem;
-    position: sticky; top: calc(var(--nav-h) + 2rem);
-    align-self: start;
-  }
-  .visi-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-style: italic; margin-bottom: 1rem; opacity: 0.7; }
-  .visi-box p { font-size: 15px; line-height: 1.8; opacity: 0.9; }
-  .misi-list { display: flex; flex-direction: column; gap: 1rem; }
-  .misi-item {
-    display: flex; gap: 1.25rem; align-items: flex-start;
-    padding: 1.5rem;
-    background: var(--cream); border-radius: var(--r);
-    border: 1px solid var(--border);
-    transition: all 0.25s;
-  }
-  .misi-item:hover { background: var(--white); border-color: var(--red); transform: translateX(4px); }
-  .misi-num {
-    width: 36px; height: 36px; border-radius: 8px;
-    background: var(--red-light); color: var(--red);
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 14px; flex-shrink: 0;
-    font-family: 'Playfair Display', serif;
-  }
-  .misi-item p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
-
-  /* PEOPLE */
-  #people { background: var(--cream); }
-  .people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-  .person-card {
-    background: var(--white); border-radius: 16px;
-    border: 1px solid var(--border); padding: 1.75rem 1.5rem;
-    text-align: center; transition: all 0.25s; cursor: default;
-  }
-  .person-card:hover { transform: translateY(-6px); border-color: var(--red); }
-  .person-avatar {
-    width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700;
-  }
-  .person-name { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-  .person-role { font-size: 13px; color: var(--text-muted); }
-  .avatar-red { background: var(--red-light); color: var(--red); }
-  .avatar-gold { background: var(--gold-light); color: var(--gold); }
-  .people-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 2rem; }
-  .filter-btn {
-    padding: 8px 18px; border-radius: 100px;
-    border: 1px solid var(--border); background: transparent;
-    font-size: 13px; font-weight: 500; cursor: pointer;
-    color: var(--text-muted); transition: all 0.2s;
-  }
-  .filter-btn.active, .filter-btn:hover {
-    background: var(--red); color: #fff; border-color: var(--red);
-  }
-  /* ===== PEOPLE MODAL ===== */
-  .people-modal-overlay{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.75);
-    z-index:300;
-    align-items:center;
-    justify-content:center;
-    padding:2rem;
-    backdrop-filter:blur(6px);
-  }
-  .people-modal-overlay.open{
-    display:flex;
-  }
-  .people-modal{
-    background:var(--white);
-    border-radius:24px;
-    overflow:hidden;
-    width:min(380px,95vw);
-    position:relative;
-    animation:popup .25s ease;
-  }
-  @keyframes popup{
-    from{
-      opacity:0;
-      transform:scale(.9);
-    }
-    to{
-      opacity:1;
-      transform:scale(1);
-    }
-  }
-  .people-modal-img{
-    width:100%;
-    display:block;
-    object-fit:cover;
-  }
-  .people-modal-content{
-    padding:1.5rem;
-    text-align:center;
-  }
-  .people-modal-content h3{
-    font-family:'Playfair Display', serif;
-    font-size:1.5rem;
-    color:var(--red);
-    margin-bottom:.4rem;
-  }
-  .people-modal-content p{
-    color:var(--text-muted);
-    font-size:14px;
-  }
-  .people-modal-close{
-    position:absolute;
-    top:12px;
-    right:12px;
-    width:36px;
-    height:36px;
-    border:none;
-    border-radius:50%;
-    background:rgba(0,0,0,0.5);
-    color:white;
-    cursor:pointer;
-    font-size:16px;
-  }
-
-  /* EVENTS */
-  #events { }
-  .events-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
-  .tab-btn {
-    padding: 12px 24px; border: none; background: transparent;
-    font-size: 14px; font-weight: 500; cursor: pointer;
-    color: var(--text-muted); border-bottom: 2px solid transparent;
-    margin-bottom: -1px; transition: all 0.2s;
-  }
-  .tab-btn.active { color: var(--red); border-bottom-color: var(--red); }
-  .event-panel { display: none; }
-  .event-panel.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-  .event-card {
-    border-radius: 16px; border: 1px solid var(--border);
-    overflow: hidden; transition: all 0.25s; background: var(--white);
-  }
-  .event-card:hover { transform: translateY(-4px); border-color: var(--red); }
-  .event-thumb {
-    height: 160px; display: flex; align-items: center; justify-content: center;
-    font-size: 4rem; position: relative;
-  }
-  .event-body { padding: 1.25rem 1.5rem; }
-  .event-tag {
-    display: inline-block; font-size: 11px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 4px 10px; border-radius: 100px; margin-bottom: 10px;
-  }
-  .tag-wajib { background: var(--red-light); color: var(--red); }
-  .tag-regional { background: var(--gold-light); color: var(--gold); }
-  .event-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
-  .event-meta { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
-  .event-modal-overlay {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.6); align-items: center; justify-content: center;
-    padding: 2rem;
-  }
-  .event-modal-overlay.open { display: flex; }
-  .event-modal {
-    background: var(--white); border-radius: 20px; max-width: 600px; width: 100%;
-    padding: 2.5rem; position: relative; max-height: 80vh; overflow-y: auto;
-  }
-  .modal-close {
-    position: absolute; top: 1.25rem; right: 1.25rem;
-    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
-    background: transparent; cursor: pointer; font-size: 18px; color: var(--text-muted);
-  }
-  .modal-close:hover { background: var(--cream); }
-  .modal-emoji { font-size: 3rem; margin-bottom: 1rem; }
-  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; margin-bottom: 0.5rem; }
-  .modal-desc { color: var(--text-muted); line-height: 1.8; }
-  .modal-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 1.5rem; }
-  .gallery-placeholder {
-    aspect-ratio: 1; border-radius: 8px; background: var(--cream);
-    border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; color: var(--text-muted);
-  }
-
-  /* GAME */
-  #game { background: var(--cream); }
-  .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2.5rem; }
-  .game-card {
-    background: var(--white); border-radius: 20px; border: 1px solid var(--border);
-    overflow: hidden; transition: all 0.25s;
-  }
-  .game-card:hover { transform: translateY(-4px); border-color: var(--red); }
-  .game-preview {
-    height: 200px; display: flex; align-items: center; justify-content: center;
-    font-size: 3rem; cursor: pointer; position: relative;
-    background: var(--cream);
-  }
-  .game-preview .play-btn {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    background: rgba(193,39,45,0.85); color: #fff; opacity: 0;
-    font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    transition: opacity 0.2s;
-  }
-  .game-preview:hover .play-btn { opacity: 1; }
-  .game-info { padding: 1.5rem; }
-  .game-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 6px; }
-  .game-desc { font-size: 14px; color: var(--text-muted); }
-  .btn-play {
-    margin-top: 1rem; display: inline-flex; align-items: center; gap: 8px;
-    background: var(--red); color: #fff; border: none; border-radius: 8px;
-    padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
-    transition: all 0.2s;
-  }
-  .btn-play:hover { background: var(--red-dark); }
-
-  /* GAME MODALS */
-  .game-modal-overlay {
-    display: none; position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.8); align-items: center; justify-content: center;
-  }
-  .game-modal-overlay.open { display: flex; }
-  .game-modal {
-    background: var(--white); border-radius: 24px;
-    padding: 2rem; position: relative;
-    width: min(500px, 95vw);
-  }
-  .game-modal-close {
-    position: absolute; top: 1rem; right: 1rem;
-    width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
-    background: transparent; cursor: pointer; font-size: 18px; color: var(--text-muted);
-  }
-
-  /* TIC TAC TOE */
-  #ttt-board {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 8px; margin: 1rem auto; max-width: 280px;
-  }
-  .ttt-cell {
-    aspect-ratio: 1; background: var(--cream); border-radius: 12px;
-    border: 2px solid var(--border); cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 3rem; transition: all 0.2s;
-  }
-  .ttt-cell:hover:empty { background: var(--red-light); border-color: var(--red); }
-  .ttt-cell.win { background: var(--red-light); border-color: var(--red); }
-  .ttt-img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
-  }
-  #ttt-status { text-align: center; font-weight: 600; margin-bottom: 0.5rem; font-size: 15px; }
-
-  /* DINO JUMP */
-  #dino-canvas {
-    width: 100%;
-    max-width: 420px;
-    height: 180px;
-    background:
-      linear-gradient(
-        to bottom,
-        var(--white),
-        var(--cream)
-      );
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    display: block;
-    margin: 0 auto;
-  }
-  /* SNAKE / WORM */
-  #snake-canvas { border-radius: 12px; border: 2px solid var(--border); background: var(--cream); display: block; margin: 0 auto; }
-  #snake-controls { display: flex; justify-content: center; gap: 8px; margin-top: 0.75rem; flex-wrap: wrap; }
-  #snake-controls button {
-    padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
-    background: var(--cream); cursor: pointer; font-size: 14px;
-  }
-
-  /* CONTACT */
-  #contact { }
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  .contact-info h2 { font-size: clamp(1.8rem, 3vw, 3rem); margin-bottom: 1.5rem; }
-  .contact-detail {
-    display: flex; gap: 1rem; align-items: flex-start;
-    padding: 1.25rem; border-radius: var(--r); border: 1px solid var(--border);
-    margin-bottom: 1rem; background: var(--cream); transition: all 0.2s;
-  }
-  .contact-detail:hover { border-color: var(--red); background: var(--white); }
-  .contact-icon {
-    width: 44px; height: 44px; border-radius: 10px; background: var(--red-light);
-    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
-  }
-  .contact-label { font-size: 12px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-  .contact-value { font-size: 15px; font-weight: 500; }
-  .contact-value a { color: var(--red); text-decoration: none; }
-  .contact-value a:hover { text-decoration: underline; }
-  .socials { display: flex; gap: 12px; margin-top: 2rem; }
-  .social-btn {
-    width: 48px; height: 48px; border-radius: 12px;
-    border: 1px solid var(--border); background: var(--cream);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; text-decoration: none; transition: all 0.2s;
-  }
-  .social-btn:hover { background: var(--red); border-color: var(--red); transform: translateY(-3px); }
-  .map-placeholder {
-    background: var(--cream); border-radius: 20px;
-    border: 1px solid var(--border); height: 400px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 1rem; color: var(--text-muted);
-  }
-  .map-placeholder p { font-size: 13px; text-align: center; max-width: 240px; }
-  .contact-icon img{
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-  }
-  .social-btn img{
-    width: 28px;
-    height: 28px;
-    background:  rgba(0, 0, 0, 0.8);
-    object-fit: contain;
-  }
-
-  /* FOOTER */
-  footer {
-    background: var(--footer-bg);
-    color: var(--footer-text);
-
-    padding: 3rem 2rem;
-  }
-  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
-  .footer-brand { }
-  .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
-  .footer-logo-icon { width: 38px; height: 38px; border-radius: 8px; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 900; color: #fff; }
-  .footer-logo-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: #fff; }
-  .footer-slogan { font-size: 14px; font-style: italic; color: var(--gold); margin-bottom: 1rem; }
-  .footer-links h4 { font-size: 13px; font-weight: 600; color: #fff; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
-  .footer-links a { display: block; font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 8px; transition: color 0.2s; }
-  .footer-links a:hover { color: #fff; }
-  .footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
-
-  /* ANIMATE ON SCROLL */
-  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .fade-in.visible { opacity: 1; transform: none; }
-
-  /* RESPONSIVE */
-  @media (max-width: 768px) {
-    section { padding: calc(var(--nav-h) + 2rem) 1.25rem 2rem; }
-    .hero-grid, .history-grid, .vm-grid, .contact-grid { grid-template-columns: 1fr; }
-    .hero-visual { display: none; }
-    .footer-inner { grid-template-columns: 1fr 1fr; }
-    .nav-links { display: none; }
-    .hamburger { display: flex; }
-    .cross-emblem { width: 200px; height: 200px; }
-    .event-panel.active { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 480px) {
-    .footer-inner { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.5rem; }
-  }
-
-  /* PAGE TRANSITION */
-  .page-section { display: none; }
-  .page-section.active { display: block; }
-  #home.active { display: flex; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -627,9 +15,7 @@
 <nav>
   <div class="nav-inner">
     <a href="#" class="nav-logo" onclick="navigate('home')">
-      
       <img src="asets\logo_kmk.png" alt="Logo KMK" class="nav-logo-icon">
-
       <div class="nav-logo-text">
         Keluarga Mahasiswa Katolik
         <span>Binus University@Bandung</span>
@@ -664,7 +50,6 @@
 
 <!-- ===== HOME ===== -->
 <section id="home" class="page-section active">
-  <!--div class="hero-bg"></div-->
   <div class="container hero-grid">
     <div>
       <div class="hero-eyebrow fade-in">✝ All For Jesus · Est. 1990</div>
@@ -697,12 +82,7 @@
     </div>
     <div class="hero-visual">
       <div class="cross-emblem">
-        <!-- Glow Background -->
-        <!-- <div class="hero-glow"></div> -->
-
-        <!-- Gambar Yesus -->
         <img src="asets/yesus2.png" alt="Baba" class="hero-yesus" id="heroImage">
-
       </div>
     </div>
   </div>
@@ -723,15 +103,10 @@
           KMK BINUS adalah salah satu unit kegiatan mahasiswa di Binus University yang terdiri dari mahasiswa-mahasiswi Katolik. Sejak berdiri, KMK terus berkembang menjadi komunitas yang semakin besar dan bermakna.
         </p>
         <div class="santo-card fade-in">
-  
           <div class="section-tag">Santo Pelindung</div>
-
           <img src="asets\stanislaus.jpg" alt="Santo Stanislaus Kostka" class="santo-img">
-
           <div class="santo-name">Stanislaus Kostka</div>
-
           <div class="santo-date">Pesta: 13 November</div>
-
           <p class="santo-desc">
             Santo Stanislaus Kostka adalah santo pelindung pemuda dan mahasiswa Katolik. 
             Ia dikenal karena keteguhan imannya yang luar biasa sejak usia muda, dan menjadi 
@@ -739,18 +114,12 @@
             Semangat muda Stanislaus menjadi cerminan bagi seluruh anggota KMK BINUS dalam 
             menjalani hidup beriman.
           </p>
-
         </div>
         <div class="santo-card fade-in">
-  
           <div class="section-tag">Maskot</div>
-
-          <img src="asets\baba.png" alt="Santo Stanislaus Kostka" class="santo-img">
-
+          <img src="asets\baba.png" alt="Baba" class="santo-img">
           <div class="santo-name">Baba</div>
-
           <div class="santo-date">Maskot KMK Binus</div>
-
           <p class="santo-desc">
             Santo Stanislaus Kostka adalah santo pelindung pemuda dan mahasiswa Katolik. 
             Ia dikenal karena keteguhan imannya yang luar biasa sejak usia muda, dan menjadi 
@@ -758,7 +127,6 @@
             Semangat muda Stanislaus menjadi cerminan bagi seluruh anggota KMK BINUS dalam 
             menjalani hidup beriman.
           </p>
-
         </div>
       </div>
       <div>
@@ -812,30 +180,12 @@
       <div>
         <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1.5rem;color:var(--text-muted);">Misi Kami</h3>
         <div class="misi-list">
-          <div class="misi-item fade-in">
-            <div class="misi-num">I</div>
-            <p>Menjalin komunikasi, koordinasi dan hubungan yang baik dalam lingkup internal dan eksternal KMK.</p>
-          </div>
-          <div class="misi-item fade-in">
-            <div class="misi-num">II</div>
-            <p>Merangkul mahasiswa/i BINUS yang mau aktif dalam KMK dan mengenalkan KMK kepada mereka yang belum mengenalnya.</p>
-          </div>
-          <div class="misi-item fade-in">
-            <div class="misi-num">III</div>
-            <p>Mengadakan event yang berkualitas dan memberi sukacita serta pengaruh positif bagi setiap orang yang terlibat didalamnya.</p>
-          </div>
-          <div class="misi-item fade-in">
-            <div class="misi-num">IV</div>
-            <p>Mendekatkan setiap anggota KMK kepada Tuhan dari segi iman dan pengetahuan serta menumbuhkan semangat mereka dalam melayani.</p>
-          </div>
-          <div class="misi-item fade-in">
-            <div class="misi-num">V</div>
-            <p>Menumbuhkan rasa peduli dan saling memiliki pada setiap anggota KMK.</p>
-          </div>
-          <div class="misi-item fade-in">
-            <div class="misi-num">VI</div>
-            <p>Membantu setiap anggota KMK dalam menyalurkan dan mengembangkan kemampuan mereka terutama dalam hal berorganisasi.</p>
-          </div>
+          <div class="misi-item fade-in"><div class="misi-num">I</div><p>Menjalin komunikasi, koordinasi dan hubungan yang baik dalam lingkup internal dan eksternal KMK.</p></div>
+          <div class="misi-item fade-in"><div class="misi-num">II</div><p>Merangkul mahasiswa/i BINUS yang mau aktif dalam KMK dan mengenalkan KMK kepada mereka yang belum mengenalnya.</p></div>
+          <div class="misi-item fade-in"><div class="misi-num">III</div><p>Mengadakan event yang berkualitas dan memberi sukacita serta pengaruh positif bagi setiap orang yang terlibat didalamnya.</p></div>
+          <div class="misi-item fade-in"><div class="misi-num">IV</div><p>Mendekatkan setiap anggota KMK kepada Tuhan dari segi iman dan pengetahuan serta menumbuhkan semangat mereka dalam melayani.</p></div>
+          <div class="misi-item fade-in"><div class="misi-num">V</div><p>Menumbuhkan rasa peduli dan saling memiliki pada setiap anggota KMK.</p></div>
+          <div class="misi-item fade-in"><div class="misi-num">VI</div><p>Membantu setiap anggota KMK dalam menyalurkan dan mengembangkan kemampuan mereka terutama dalam hal berorganisasi.</p></div>
         </div>
       </div>
     </div>
@@ -849,56 +199,26 @@
     <h2 class="section-title fade-in" style="margin-bottom:1rem;">Orang-orang di<br><em>Balik KMK</em></h2>
     <p class="fade-in" style="color:var(--text-muted);margin-bottom:2rem;">Kenali para pengurus yang berdedikasi melayani KMK BINUS@Bandung dengan sepenuh hati.</p>
     <div class="people-filter fade-in">
-
-      <button class="filter-btn active"
-        onclick="filterPeople('all',this)">
-        Semua
-      </button>
-
-      <button class="filter-btn"
-        onclick="filterPeople('umum',this)">
-        Umum
-      </button>
-
-      <button class="filter-btn"
-        onclick="filterPeople('dpi',this)">
-        DPI
-      </button>
-
-      <button class="filter-btn"
-        onclick="filterPeople('koor',this)">
-        Koordinator
-      </button>
-
-      <button class="filter-btn"
-        onclick="filterPeople('wakil',this)">
-        Wakil Koordinator
-      </button>
-
+      <button class="filter-btn active" onclick="filterPeople('all',this)">Semua</button>
+      <button class="filter-btn" onclick="filterPeople('umum',this)">Umum</button>
+      <button class="filter-btn" onclick="filterPeople('dpi',this)">DPI</button>
+      <button class="filter-btn" onclick="filterPeople('koor',this)">Koordinator</button>
+      <button class="filter-btn" onclick="filterPeople('wakil',this)">Wakil Koordinator</button>
     </div>
-    <div class="people-grid" id="peopleGrid">
-      <!-- Cards injected by JS -->
-    </div>
+    <div class="people-grid" id="peopleGrid"></div>
   </div>
 </section>
-<!-- ===== PEOPLE MODAL ===== -->
+
+<!-- PEOPLE MODAL -->
 <div class="people-modal-overlay" id="peopleModal" onclick="closePeopleModal(event)">
-  
   <div class="people-modal">
-
-    <button class="people-modal-close" onclick="closePeopleModalBtn()">
-      ✕
-    </button>
-
+    <button class="people-modal-close" onclick="closePeopleModalBtn()">✕</button>
     <img id="modalPeopleImg" src="" alt="ID Card" class="people-modal-img">
-
     <div class="people-modal-content">
       <h3 id="modalPeopleName"></h3>
       <p id="modalPeopleRole"></p>
     </div>
-
   </div>
-
 </div>
 
 <!-- ===== EVENTS ===== -->
@@ -995,18 +315,7 @@
     <div style="text-align:center;margin-top:0.75rem;">
       <span id="dino-score" style="font-weight:700;font-size:20px;color:var(--red);">Skor: 0</span>
       <div style="text-align:center;margin-top:1rem;">
-        <button onclick="initDino()"
-          style="
-            padding:10px 24px;
-            border-radius:8px;
-            background:var(--red);
-            color:#fff;
-            border:none;
-            cursor:pointer;
-            font-weight:600;
-          ">
-          ↺ Restart
-        </button>
+        <button onclick="initDino()" style="padding:10px 24px;border-radius:8px;background:var(--red);color:#fff;border:none;cursor:pointer;font-weight:600;">↺ Restart</button>
       </div>
     </div>
   </div>
@@ -1015,14 +324,7 @@
 <div class="game-modal-overlay" id="gameSnake">
   <div class="game-modal">
     <button class="game-modal-close" onclick="closeGame('snake')">✕</button>
-    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;text-align:center;margin-bottom:0.75rem;">Baba Makan! <br><img 
-    src="asets/babamamam.png" 
-    alt="Baba"
-    style="
-      width:80px;
-      height:80px;
-      object-fit:contain;
-    "></h3>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;text-align:center;margin-bottom:0.75rem;">Baba Makan! <br><img src="asets/babamamam.svg" alt="Baba" style="width:80px;height:80px;object-fit:contain;"></h3>
     <canvas id="snake-canvas" width="300" height="300"></canvas>
     <div id="snake-controls">
       <button onclick="snakeDir(0,-1)">⬆</button>
@@ -1033,19 +335,8 @@
     <div style="text-align:center;margin-top:0.5rem;">
       <span id="snake-score" style="font-weight:700;font-size:18px;color:var(--red);">⭐ 0</span>
       <div style="text-align:center;margin-top:1rem;">
-      <button onclick="initSnake()"
-        style="
-          padding:10px 24px;
-          border-radius:8px;
-          background:var(--red);
-          color:#fff;
-          border:none;
-          cursor:pointer;
-          font-weight:600;
-        ">
-        ↺ Restart
-      </button>
-    </div>
+        <button onclick="initSnake()" style="padding:10px 24px;border-radius:8px;background:var(--red);color:#fff;border:none;cursor:pointer;font-weight:600;">↺ Restart</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1058,7 +349,6 @@
       <div class="contact-info">
         <h2 class="section-title fade-in">Hubungi &<br><em>Temukan</em> Kami</h2>
         <p class="fade-in" style="color:var(--text-muted);margin-bottom:2rem;">Ada pertanyaan atau ingin bergabung? Jangan ragu untuk menghubungi kami!</p>
-
         <div class="contact-detail fade-in">
           <div class="contact-icon">🏫</div>
           <div>
@@ -1087,25 +377,11 @@
             <div class="contact-value">@kmk_binus · Podcast Rumah Domba</div>
           </div>
         </div>
-
         <div class="socials fade-in">
-
-          <a href="https://www.instagram.com/kmk_binus/" target="_blank" class="social-btn">
-            <img src="asets/logo/ig.png" alt="Instagram">
-          </a>
-
-          <a href="https://www.youtube.com/@kmkbinus9458" class="social-btn">
-            <img src="asets/logo/yt.png" alt="YouTube">
-          </a>
-
-          <a href="https://www.tiktok.com/@kmk_binus" class="social-btn">
-            <img src="asets/logo/tt.png" alt="TikTok">
-          </a>
-
-          <a href="https://open.spotify.com/show/3rr1ZmC3LNYcdOGiDzblvq?si=90b2981852554967" class="social-btn">
-            <img src="asets/logo/sp.png" alt="Podcast">
-          </a>
-
+          <a href="https://www.instagram.com/kmk_binus/" target="_blank" class="social-btn"><img src="asets/logo/ig.png" alt="Instagram"></a>
+          <a href="https://www.youtube.com/@kmkbinus9458" class="social-btn"><img src="asets/logo/yt.png" alt="YouTube"></a>
+          <a href="https://www.tiktok.com/@kmk_binus" class="social-btn"><img src="asets/logo/tt.png" alt="TikTok"></a>
+          <a href="https://open.spotify.com/show/3rr1ZmC3LNYcdOGiDzblvq?si=90b2981852554967" class="social-btn"><img src="asets/logo/sp.png" alt="Podcast"></a>
         </div>
       </div>
       <div class="fade-in">
@@ -1113,9 +389,7 @@
           <div style="font-size:3rem;">📍</div>
           <strong style="color:var(--text);">Binus University Bandung</strong>
           <p>Paskal Hyper Square, Jl. Pasirkaliki No.25-27, Ciroyom, Kec. Andir, Kota Bandung, Jawa Barat 40181</p>
-          <a href="https://maps.google.com/?q=Binus+University+Bandung" target="_blank" class="btn-primary" style="margin-top:0.5rem;font-size:13px;">
-            Buka di Google Maps →
-          </a>
+          <a href="https://maps.google.com/?q=Binus+University+Bandung" target="_blank" class="btn-primary" style="margin-top:0.5rem;font-size:13px;">Buka di Google Maps →</a>
         </div>
         <div style="margin-top:1.5rem;padding:1.5rem;background:var(--cream);border-radius:var(--r);border:1px solid var(--border);">
           <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:0.75rem;">KMK Jumat</h4>
@@ -1132,9 +406,9 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <div class="footer-logo">
-          <a href="#" class="nav-logo" onclick="navigate('home')">
-            <img src="asets\logo_kmk.png" alt="Logo KMK" class="nav-logo-icon">
-          </a>
+        <a href="#" class="nav-logo" onclick="navigate('home')">
+          <img src="asets\logo_kmk.png" alt="Logo KMK" class="nav-logo-icon">
+        </a>
         <div class="footer-logo-name">KMK BINUS Bandung</div>
       </div>
       <div class="footer-slogan">"All For Jesus!"</div>
@@ -1166,676 +440,6 @@
   </div>
 </footer>
 
-<script>
-// ===== NAVIGATION =====
-let currentPage = 'home';
-function navigate(page) {
-  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-  const section = document.getElementById(page);
-  if (section) { section.classList.add('active'); window.scrollTo(0,0); }
-  document.querySelectorAll('[data-page]').forEach(a => a.classList.remove('active'));
-  document.querySelectorAll(`[data-page="${page}"]`).forEach(a => a.classList.add('active'));
-  currentPage = page;
-  setTimeout(initFadeIn, 50);
-  return false;
-}
-
-
-function toggleDark() {
-  const html = document.documentElement;
-
-  // cek sekarang dark atau bukan
-  const isDark = html.dataset.theme === 'dark';
-
-  // toggle theme
-  html.dataset.theme = isDark ? 'light' : 'dark';
-
-  // ganti icon button
-  document.querySelector('.btn-dark:not(.hamburger)').textContent =
-    isDark ? '🌙' : '☀️';
-
-  // ganti gambar hero
-  const heroImage = document.getElementById('heroImage');
-
-  heroImage.src = isDark
-    ? 'asets/yesus2.png'
-    : 'asets/yesus-dark.png';
-}
-
-function toggleMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
-
-// ===== FADE IN =====
-function initFadeIn() {
-  document.querySelectorAll('.fade-in').forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight - 60) el.classList.add('visible');
-  });
-}
-window.addEventListener('scroll', initFadeIn);
-setTimeout(initFadeIn, 100);
-setTimeout(initFadeIn, 500);
-
-// ===== PEOPLE DATA =====
-const people = [
-
-  // ===== UMUM =====
-  {
-    name:'Helen Christanti Irata',
-    role:'Ketua Umum',
-    cat:'umum',
-    initials:'HI',
-    col:'red',
-    img:'asets/id/Ketum.jpg'
-  },
-
-  {
-    name:'Benedictus Christiano Irawan',
-    role:'General Manager Medkom',
-    cat:'umum',
-    initials:'BI',
-    col:'gold',
-    img:'asets/id/GM Medkom.jpg'
-  },
-
-  {
-    name:'Calvin Eduardo Prijono',
-    role:'General Manager Liturgi',
-    cat:'umum',
-    initials:'CP',
-    col:'red',
-    img:'asets/id/GM Liturgi.jpg'
-  },
-
-  {
-    name:'Hans Hendyanto',
-    role:'General Manager Perlengkapan',
-    cat:'umum',
-    initials:'HH',
-    col:'gold',
-    img:'asets/id/GM Perkap.jpg'
-  },
-
-  {
-    name:'Patricia Pulchra Yuwana',
-    role:'General Manager Bisnis',
-    cat:'umum',
-    initials:'PY',
-    col:'red',
-    img:'asets/id/GM Bisnis.jpg'
-  },
-
-  // ===== DPI =====
-  {
-    name:'Verren Evelyna',
-    role:'Koordinator Region',
-    cat:'dpi',
-    initials:'VE',
-    col:'gold',
-    img:'asets/id/Ketua.jpg'
-  },
-
-  {
-    name:'Fiona Isabella Wijaya',
-    role:'Sekretaris Region',
-    cat:'dpi',
-    initials:'FW',
-    col:'red',
-    img:'asets/id/Sekretaris.jpg'
-  },
-
-  {
-    name:'Marsianus William Christantio',
-    role:'Bendahara Regional',
-    cat:'dpi',
-    initials:'MW',
-    col:'gold',
-    img:'asets/id/Bendahara.jpg'
-  },
-
-  // ===== KOORDINATOR DIVISI =====
-  {
-    name:'Darius Hosea',
-    role:'Koordinator Divisi Bisnis',
-    cat:'koor',
-    initials:'DH',
-    col:'red',
-    img:'asets/id/Koor Bisnis.jpg'
-  },
-
-  {
-    name:'Evan Adrianno',
-    role:'Koordinator Divisi Humas',
-    cat:'koor',
-    initials:'EA',
-    col:'gold',
-    img:'asets/id/Koor Humas.jpg'
-  },
-
-  {
-    name:'Lu An Hao Yin',
-    role:'Koordinator Divisi Perlengkapan',
-    cat:'koor',
-    initials:'LY',
-    col:'red',
-    img:'asets/id/Koor Perkap.jpg'
-  },
-
-  {
-    name:'Priscilla Sherina Viany',
-    role:'Koordinator Divisi Liturgi',
-    cat:'koor',
-    initials:'PV',
-    col:'gold',
-    img:'asets/id/Koor Liturgi.jpg'
-  },
-
-  {
-    name:'Valentino Pratama',
-    role:'Koordinator Divisi Medkom',
-    cat:'koor',
-    initials:'VP',
-    col:'red',
-    img:'asets/id/Koor Medkom.jpg'
-  },
-
-  {
-    name:'Yohanes Evan Rafelio',
-    role:'Koordinator Divisi Acara',
-    cat:'koor',
-    initials:'YR',
-    col:'gold',
-    img:'asets/id/Koor Acara.jpg'
-  },
-
-  // ===== WAKIL KOORDINATOR =====
-  {
-    name:'Darren Christiano Kusjadi',
-    role:'Wakil Koordinator Divisi Humas',
-    cat:'wakil',
-    initials:'DK',
-    col:'red',
-    img:'asets/id/Wakoor Humas.jpg'
-  },
-
-  {
-    name:'Emmanuel Keith Hadipradja',
-    role:'Wakil Koordinator Divisi Acara',
-    cat:'wakil',
-    initials:'EH',
-    col:'gold',
-    img:'asets/id/Wakoor Acara.jpg'
-  },
-
-  {
-    name:'Nathania Graciela Valentina',
-    role:'Wakil Koordinator Divisi Medkom',
-    cat:'wakil',
-    initials:'NV',
-    col:'red',
-    img:'asets/id/Wakoor Medkom.jpg'
-  }
-
-];
-
-function renderPeople(filter) {
-
-  const grid = document.getElementById('peopleGrid');
-
-  const filtered =
-    filter === 'all'
-      ? people
-      : people.filter(p => p.cat === filter);
-
-  grid.innerHTML = filtered.map(p => `
-
-    <div class="person-card fade-in"
-      onclick="openPeopleModal(
-        '${p.name}',
-        '${p.role}',
-        '${p.img}'
-      )">
-
-      <div class="person-avatar avatar-${p.col}">
-        ${p.initials}
-      </div>
-
-      <div class="person-name">
-        ${p.name}
-      </div>
-
-      <div class="person-role">
-        ${p.role}
-      </div>
-
-    </div>
-
-  `).join('');
-
-  setTimeout(initFadeIn, 50);
-}
-
-function filterPeople(cat, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderPeople(cat);
-}
-
-function openPeopleModal(name, role, img){
-  document.getElementById('modalPeopleName').textContent = name;
-  document.getElementById('modalPeopleRole').textContent = role;
-  document.getElementById('modalPeopleImg').src = img;
-
-  document.getElementById('peopleModal').classList.add('open');
-}
-
-function closePeopleModal(event){
-  if(event.target.id === 'peopleModal'){
-    document.getElementById('peopleModal').classList.remove('open');
-  }
-}
-
-function closePeopleModalBtn(){
-  document.getElementById('peopleModal').classList.remove('open');
-}
-
-renderPeople('all');
-
-// ===== EVENTS DATA =====
-const eventsData = {
-  wajib: [
-    {emoji:'🌱',title:'LDK Calon Pengurus',tag:'Wajib',date:'2026',desc:'Latihan Dasar Kepemimpinan untuk calon pengurus baru KMK BINUS. Membangun fondasi kepemimpinan yang kuat berlandaskan iman Katolik.'},
-    {emoji:'🎉',title:'EXPO KMK BINUS',tag:'Wajib',date:'2026',desc:'Pameran tahunan KMK untuk memperkenalkan organisasi kepada mahasiswa baru. Greetings Freshmen – Journey as One Family!'},
-    {emoji:'🤝',title:'Welcoming Party PMB',tag:'Wajib',date:'2026',desc:'Penerimaan Mahasiswa Baru KMK BINUS. Melangkah maju bersama Kristus, merangkul anggota baru dalam keluarga besar KMK.'},
-    {emoji:'🌏',title:'PKM – Pengabdian Masyarakat',tag:'Wajib',date:'2026',desc:'Bersama Kristus hadir membawa pengharapan. Program pengabdian kepada masyarakat sekitar kampus.'},
-    {emoji:'🏆',title:'LDK Aktivis',tag:'Wajib',date:'2026',desc:'Latihan Dasar Kepemimpinan untuk aktivis KMK. Institutum a Bono Pastore – dibentuk oleh Gembala yang Baik.'},
-    {emoji:'📋',title:'TRPM 2026-2027',tag:'Wajib',date:'2026',desc:'Temu Rencana Pastoral Mahasiswa untuk merencanakan arah pelayanan KMK ke depannya bersama Pastoral Mahasiswa.'},
-  ],
-  regional: [
-    {emoji:'⛪',title:'-',tag:'Regional',date:'2025',desc:'-'},
-    {emoji:'🕊️',title:'-',tag:'Regional',date:'2025',desc:'-'},
-    {emoji:'🌟',title:'-',tag:'Regional',date:'2025',desc:'-'},
-  ],
-  rutin: [
-    {emoji:'🙏',title:'KMK Jumat',tag:'Rutin',date:'Setiap Hari Jumat',desc:'Acara rutin mingguan KMK BINUS. Doa bersama, sharing iman, pujian, dan persekutuan setiap Jumat.'},
-    {emoji:'✝️',title:'Misa Jumat Pertama',tag:'Rutin',date:'Setiap Jumat Diminggu Pertama',desc:'Misa perayaan Jumat Pertama setiap bulan. Momen kudus bersama seluruh anggota KMK.'},
-  ]
-};
-
-function renderEvents() {
-  Object.keys(eventsData).forEach(tab => {
-    const panel = document.getElementById(`tab-${tab}`);
-    panel.innerHTML = eventsData[tab].map((e,i) => `
-      <div class="event-card fade-in" onclick="openEventModal(${JSON.stringify(e).replace(/"/g,'&quot;')})">
-        <div class="event-thumb" style="background:${tab==='wajib'?'var(--red-light)':tab==='regional'?'var(--gold-light)':'var(--cream)'}">
-          <span>${e.emoji}</span>
-        </div>
-        <div class="event-body">
-          <div class="event-tag tag-${tab==='wajib'?'wajib':'regional'}">${e.tag}</div>
-          <div class="event-title">${e.title}</div>
-          <div class="event-meta">📅 ${e.date}</div>
-        </div>
-      </div>
-    `).join('');
-  });
-  setTimeout(initFadeIn, 50);
-}
-renderEvents();
-
-function switchTab(tab, btn) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.event-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById(`tab-${tab}`).classList.add('active');
-  setTimeout(initFadeIn, 50);
-}
-
-function openEventModal(e) {
-  if (typeof e === 'string') e = JSON.parse(e.replace(/&quot;/g,'"'));
-  document.getElementById('modalEmoji').textContent = e.emoji;
-  document.getElementById('modalTitle').textContent = e.title;
-  document.getElementById('modalDesc').textContent = e.desc;
-  document.getElementById('modalTag').innerHTML = `<span class="event-tag tag-wajib" style="margin-bottom:0.75rem;">${e.tag} · ${e.date}</span>`;
-  const gallery = document.getElementById('modalGallery');
-  gallery.innerHTML = Array(6).fill(0).map((_,i) => `<div class="gallery-placeholder">${['📸','🎉','🙏','✝️','😊','🌟'][i]}</div>`).join('');
-  document.getElementById('eventModal').classList.add('open');
-}
-function closeEventModal(ev) { if(ev.target===document.getElementById('eventModal')) document.getElementById('eventModal').classList.remove('open'); }
-function closeEventModalBtn() { document.getElementById('eventModal').classList.remove('open'); }
-
-// ===== GAMES =====
-function openGame(g) {
-  if(g==='ttt') { document.getElementById('gameTTT').classList.add('open'); resetTTT(); }
-  if(g==='dino') { document.getElementById('gameDino').classList.add('open'); initDino(); }
-  if(g==='snake') { document.getElementById('gameSnake').classList.add('open'); initSnake(); }
-}
-function closeGame(g) {
-  if(g==='ttt') { document.getElementById('gameTTT').classList.remove('open'); }
-  if(g==='dino') { document.getElementById('gameDino').classList.remove('open'); dinoRunning=false; cancelAnimationFrame(dinoRAF); }
-  if(g==='snake') { document.getElementById('gameSnake').classList.remove('open'); clearInterval(snakeInterval); }
-}
-
-// === TIC TAC TOE ===
-let tttBoard = Array(9).fill('');
-let tttTurn = 0; // 0=Baba(X), 1=Salib(O)
-const tttSymbols = [
-  `<img src="asets/babaX.png" class="ttt-img">`,
-  `<img src="asets/babaO.png" class="ttt-img">`
-];
-const tttWins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-
-function resetTTT() {
-  tttBoard = Array(9).fill('');
-  tttTurn = 0;
-  document.getElementById('ttt-status').innerHTML = `Giliran:<br> ${tttSymbols[tttTurn]} <br>${tttTurn===0?'baba X':'baba O'}`;
-  document.getElementById('ttt-status').style.color = 'var(--red)';
-  const board = document.getElementById('ttt-board');
-  board.innerHTML = Array(9).fill(0).map((_,i) => `<div class="ttt-cell" id="c${i}" onclick="tttClick(${i})"></div>`).join('');
-}
-
-function tttClick(i) {
-  if(tttBoard[i]) return;
-  const winner = checkTTT();
-  if(winner) return;
-  tttBoard[i] = tttTurn;
-  document.getElementById(`c${i}`).innerHTML = tttSymbols[tttTurn];
-  const w = checkTTT();
-  if(w) {
-    document.getElementById('ttt-status').innerHTML =`🎉Menang!!!<br>${tttSymbols[tttTurn]}`;
-    w.forEach(idx => document.getElementById(`c${idx}`).classList.add('win'));
-  } else if(tttBoard.every(v=>v!=='')) {
-    document.getElementById('ttt-status').textContent = '🤝 Seri!';
-  } else {
-    tttTurn = 1 - tttTurn;
-    document.getElementById('ttt-status').innerHTML = `Giliran:<br> ${tttSymbols[tttTurn]} <br>${tttTurn===0?'baba X':'baba O'}`;
-  }
-}
-
-function checkTTT() {
-  for(const [a,b,c] of tttWins) {
-    if(tttBoard[a]!=='' && tttBoard[a]===tttBoard[b] && tttBoard[b]===tttBoard[c]) return [a,b,c];
-  }
-  return null;
-}
-
-// === DINO JUMP ===
-let dinoRunning = false, dinoRAF, dinoScore = 0;
-let dino = {y:120,vy:0,jumping:false};
-let obstacles = [], dinoSpeed = 3, dinoFrame = 0, dinoStarted = false;
-
-function initDino() {
-  const canvas = document.getElementById('dino-canvas');
-  const ctx = canvas.getContext('2d');
-
-  const babaImg = new Image();
-  babaImg.src = 'asets/babadino.png';
-
-  dino = {y:120,vy:0,jumping:false};
-  obstacles = []; dinoScore = 0; dinoSpeed = 3; dinoFrame = 0; dinoStarted = false;
-  dinoRunning = true;
-  document.getElementById('dino-score').textContent = 'Skor: 0';
-
-  function jump() { if(!dino.jumping && dinoStarted) { dino.vy = -12; dino.jumping = true; } if(!dinoStarted) dinoStarted = true; }
-  canvas.onclick = jump;
-  document.onkeydown = e => { if(e.code==='Space'&&document.getElementById('gameDino').classList.contains('open')) { e.preventDefault(); jump(); } };
-
-  function loop() {
-    if(!dinoRunning) return;
-    ctx.clearRect(0,0,420,160);
-    // Sky
-    ctx.fillStyle = '#fdf6e3';
-    ctx.fillRect(0,0,420,160);
-
-    // Ground
-    ctx.fillStyle = '#d9c7a0';
-    ctx.fillRect(0,145,420,15);
-    // Ground
-    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#eee';
-    ctx.fillRect(0,148,420,2);
-    // Dino (Baba fox)
-    if(!dinoStarted) { ctx.drawImage(babaImg, 30, dino.y - 40, 50, 50); ctx.font='14px DM Sans,sans-serif'; ctx.fillStyle='#999'; ctx.fillText('Klik untuk mulai!',100,90); }
-    else { ctx.font='36px serif'; ctx.fillText('🦊',30,dino.y); }
-    // Physics
-    if(dinoStarted) {
-      dino.vy += 0.7;
-      dino.y += dino.vy;
-      if(dino.y >= 108) { dino.y = 108; dino.vy = 0; dino.jumping = false; }
-      dinoFrame++;
-      if(dinoFrame % Math.max(60 - Math.floor(dinoScore/5), 25) === 0) {
-        obstacles.push({x:420, w:24, h: 20+Math.random()*24});
-      }
-      obstacles.forEach(o => { o.x -= dinoSpeed; });
-      obstacles = obstacles.filter(o => o.x > -40);
-      dinoSpeed = 3 + dinoScore * 0.03;
-      // Draw obstacles (cactus-like)
-      obstacles.forEach(o => {
-        ctx.font = Math.floor(o.h)+'px serif';
-        ctx.fillText('🌵', o.x, 148);
-      });
-      // Collision
-      for(const o of obstacles) {
-        if(70 > o.x && 30 < o.x + o.w && dino.y + 10 > 148 - o.h) {
-          dinoRunning = false;
-          ctx.font='18px DM Sans,sans-serif'; ctx.fillStyle='var(--red)';
-          ctx.fillText(`💥 Game Over! Skor: ${dinoScore}`, 80, 80);
-          return;
-        }
-      }
-      if(dinoFrame % 6 === 0) { dinoScore++; document.getElementById('dino-score').textContent = `Skor: ${dinoScore}`; }
-    }
-    dinoRAF = requestAnimationFrame(loop);
-  }
-  cancelAnimationFrame(dinoRAF);
-  loop();
-}
-
-// === SNAKE GAME ===
-let snakeInterval,
-    snakeBody = [],
-    snakeDir_v = {x:1,y:0},
-    snakeFood = {x:5,y:5},
-    snakeScoreVal = 0;
-
-const COLS = 15,
-      ROWS = 15,
-      SZ = 20;
-
-// GLOBAL IMAGE
-const babaSnake = new Image();
-babaSnake.src = 'asets/babamamam.png';
-
-function initSnake() {
-
-  clearInterval(snakeInterval);
-
-  snakeBody = [
-    {x:7,y:7},
-    {x:6,y:7},
-    {x:5,y:7}
-  ];
-
-  snakeDir_v = {x:1,y:0};
-  snakeScoreVal = 0;
-
-  placeFood();
-
-  document.getElementById('snake-score').textContent = '⭐ 0';
-
-  snakeInterval = setInterval(snakeTick, 300);
-
-  document.onkeydown = e => {
-
-    if(!document.getElementById('gameSnake').classList.contains('open')) return;
-
-    const map = {
-      'ArrowUp':[0,-1],
-      'ArrowDown':[0,1],
-      'ArrowLeft':[-1,0],
-      'ArrowRight':[1,0]
-    };
-
-    if(map[e.key]) {
-
-      const [nx, ny] = map[e.key];
-
-      // prevent reverse
-      if(!(nx === -snakeDir_v.x && ny === -snakeDir_v.y)) {
-        snakeDir_v = {x:nx, y:ny};
-      }
-
-    }
-
-  };
-
-  drawSnake();
-}
-
-function snakeDir(x,y) {
-
-  if(!(x===-snakeDir_v.x && y===-snakeDir_v.y)) {
-    snakeDir_v = {x,y};
-  }
-
-}
-
-function placeFood() {
-
-  snakeFood = {
-    x: Math.floor(Math.random()*COLS),
-    y: Math.floor(Math.random()*ROWS)
-  };
-
-}
-
-function snakeTick() {
-
-  const head = {
-    x: snakeBody[0].x + snakeDir_v.x,
-    y: snakeBody[0].y + snakeDir_v.y
-  };
-
-  // GAME OVER
-  if(
-    head.x < 0 ||
-    head.x >= COLS ||
-    head.y < 0 ||
-    head.y >= ROWS ||
-    snakeBody.some(s => s.x===head.x && s.y===head.y)
-  ) {
-
-    clearInterval(snakeInterval);
-
-    const canvas = document.getElementById('snake-canvas');
-    const ctx = canvas.getContext('2d');
-
-    drawSnake();
-
-    ctx.fillStyle = '#C1272D';
-    ctx.font = 'bold 18px sans-serif';
-
-    ctx.fillText(`Game Over! ⭐ ${snakeScoreVal}`, 65, 150);
-
-    return;
-  }
-
-  snakeBody.unshift(head);
-
-  // EAT FOOD
-  if(head.x===snakeFood.x && head.y===snakeFood.y) {
-
-    snakeScoreVal++;
-
-    document.getElementById('snake-score').textContent =
-      `⭐ ${snakeScoreVal}`;
-
-    placeFood();
-
-  } else {
-
-    snakeBody.pop();
-
-  }
-
-  drawSnake();
-}
-
-function drawSnake() {
-
-  const canvas = document.getElementById('snake-canvas');
-  const ctx = canvas.getContext('2d');
-
-  ctx.clearRect(0,0,300,300);
-
-  // GRID
-  ctx.strokeStyle = 'rgba(0,0,0,0.05)';
-  ctx.lineWidth = 0.5;
-
-  for(let i=0;i<=COLS;i++) {
-
-    ctx.beginPath();
-    ctx.moveTo(i*SZ,0);
-    ctx.lineTo(i*SZ,300);
-    ctx.stroke();
-
-  }
-
-  for(let i=0;i<=ROWS;i++) {
-
-    ctx.beginPath();
-    ctx.moveTo(0,i*SZ);
-    ctx.lineTo(300,i*SZ);
-    ctx.stroke();
-
-  }
-
-  // FOOD
-  ctx.font = '18px serif';
-  ctx.fillText(
-    '⭐',
-    snakeFood.x * SZ + 1,
-    snakeFood.y * SZ + SZ - 2
-  );
-
-  // SNAKE
-  snakeBody.forEach((s,i) => {
-
-    if(i===0) {
-
-      // HEAD = BABA IMAGE
-      ctx.drawImage(
-        babaSnake,
-        s.x * SZ,
-        s.y * SZ,
-        SZ,
-        SZ
-      );
-
-    } else {
-
-      // BODY
-      ctx.fillStyle = '#C1272D';
-
-      ctx.beginPath();
-
-      ctx.roundRect(
-        s.x * SZ + 2,
-        s.y * SZ + 2,
-        SZ - 4,
-        SZ - 4,
-        5
-      );
-
-      ctx.fill();
-
-    }
-
-  });
-
-}
-
-// INIT
-navigate('home');
-</script>
+<script src="script.js"></script>
 </body>
 </html>
